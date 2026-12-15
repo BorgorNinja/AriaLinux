@@ -1,0 +1,12 @@
+[Unit]
+Description=AriaLinux headless LAN transfer / aria2 service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/arialinux serve
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

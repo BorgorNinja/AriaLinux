@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aria-linux"
+version = "1.0.0"
+description = "Linux terminal (TUI/CLI) utility: aria2 multi-chunk downloads and LAN chunked transfers, AriaWin/AriaDroid protocol-compatible. No GUI."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "aiohttp>=3.9.5,<4.0",
+    "textual>=4.0",
+    "qrcode>=7.4.2,<9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0,<9.0",
+    "pytest-asyncio>=0.23.0,<1.0",
+]
+
+[project.scripts]
+arialinux = "arialinux.main:main"
+
+[tool.setuptools.packages.find]
+include = ["arialinux*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"

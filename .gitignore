@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+build/
+dist/
+*.spec
+bin/
+*.egg-info/
+.pytest_cache/
+.DS_Store
+Thumbs.db
